@@ -4,39 +4,193 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Oddly Rare</title>
+  <meta name="theme-color" content="#101018">
+  <title>Oddly Rare — Discover Your Rarity</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+
   <main class="shell">
-    <header>
-      <div class="brand">✦ ODDLY RARE</div>
-      <p>How rare is your world?</p>
+    <header class="navbar">
+      <a href="#" class="brand">✦ ODDLY RARE</a>
+      <span class="nav-tag">THE DISCOVERY GAME</span>
     </header>
 
-    <section class="panel" id="setup">
-      <h1>Ready for the rarity challenge?</h1>
-      <label>Your nickname
-        <input id="nickname" maxlength="18" placeholder="Player">
-      </label>
-      <label>Game mode
-        <select id="mode">
-          <option value="mixed">Mystery mix</option>
-          <option value="category">Choose a category</option>
-        </select>
-      </label>
-      <label id="categoryWrap" hidden>Category
-        <select id="category">
-          <option>All</option>
-          <option>Music</option>
-          <option>Games</option>
-          <option>Animals</option>
-          <option>Internet culture</option>
-          <option>Hobbies</option>
-          <option>Food & drink</option>
-        </select>
-      </label>
-      <button id="start">Start 5-question round</button>
+    <section class="hero">
+      <div class="hero-badge">
+        <span class="live-dot"></span>
+        EVERY ANSWER HAS A RARITY
+      </div>
+
+      <h1>
+        HOW <span class="gradient-text">RARE</span><br>
+        IS YOUR WORLD?
+      </h1>
+
+      <p class="hero-description">
+        Your interests. Your knowledge. Your answers.
+        Discover just how unusual your world really is.
+      </p>
+
+      <div class="hero-stats">
+        <div>
+          <strong>07</strong>
+          <span>RARITY TIERS</span>
+        </div>
+        <div>
+          <strong>05</strong>
+          <span>QUESTIONS PER ROUND</span>
+        </div>
+        <div>
+          <strong>∞</strong>
+          <span>POSSIBILITIES</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel setup-panel" id="setup">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 — BUILD YOUR CHALLENGE</p>
+          <h2>Choose your world.</h2>
+          <p class="muted">Select multiple interests or let the game surprise you.</p>
+        </div>
+      </div>
+
+      <div class="category-grid" id="categoryGrid">
+        <button class="category-card selected" data-category="Games">
+          <span class="category-icon">🎮</span>
+          <strong>Gaming</strong>
+          <span>Bosses, games & lore</span>
+        </button>
+
+        <button class="category-card" data-category="Anime">
+          <span class="category-icon">🎌</span>
+          <strong>Anime</strong>
+          <span>Characters & worlds</span>
+        </button>
+
+        <button class="category-card" data-category="Music">
+          <span class="category-icon">🎵</span>
+          <strong>Music</strong>
+          <span>Artists & hidden tracks</span>
+        </button>
+
+        <button class="category-card" data-category="Movies">
+          <span class="category-icon">🎬</span>
+          <strong>Movies</strong>
+          <span>Films & cinema</span>
+        </button>
+
+        <button class="category-card" data-category="Animals">
+          <span class="category-icon">🐾</span>
+          <strong>Animals</strong>
+          <span>Species & wildlife</span>
+        </button>
+
+        <button class="category-card" data-category="Internet culture">
+          <span class="category-icon">🌐</span>
+          <strong>Internet</strong>
+          <span>Memes & online culture</span>
+        </button>
+
+        <button class="category-card" data-category="Sports">
+          <span class="category-icon">⚽</span>
+          <strong>Sports</strong>
+          <span>Players & moments</span>
+        </button>
+
+        <button class="category-card" data-category="Hobbies">
+          <span class="category-icon">🧩</span>
+          <strong>Hobbies</strong>
+          <span>Skills & interests</span>
+        </button>
+      </div>
+
+      <div class="mode-row">
+        <button class="mode-card active" id="selectedMode" type="button">
+          <span>✦</span>
+          <strong>My Categories</strong>
+          <small>Questions from your selections</small>
+        </button>
+
+        <button class="mode-card" id="mysteryMode" type="button">
+          <span>❔</span>
+          <strong>Mystery Mode</strong>
+          <small>Anything could come next</small>
+        </button>
+      </div>
+
+      <div class="player-section">
+        <label for="nickname">YOUR PLAYER NAME</label>
+        <input id="nickname" maxlength="18" placeholder="Enter your nickname...">
+      </div>
+
+      <button class="start-button" id="start" type="button">
+        START YOUR DISCOVERY <span>→</span>
+      </button>
+
+      <p class="selection-note" id="selectionNote">
+        1 category selected · 5 questions · 1 chance to discover something rare
+      </p>
+    </section>
+
+    <section class="discovery-section">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">02 — KNOW YOUR RARITY</p>
+          <h2>Seven levels. One goal.</h2>
+        </div>
+        <span class="section-caption">COLLECT THEM ALL</span>
+      </div>
+
+      <div class="rarity-grid">
+        <div class="rarity-card tier-basic">
+          <span>Ⅰ</span><strong>Basic</strong>
+        </div>
+        <div class="rarity-card tier-uncommon">
+          <span>Ⅱ</span><strong>Uncommon</strong>
+        </div>
+        <div class="rarity-card tier-hidden">
+          <span>Ⅲ</span><strong>Hidden Gem</strong>
+        </div>
+        <div class="rarity-card tier-underground">
+          <span>Ⅳ</span><strong>Underground</strong>
+        </div>
+        <div class="rarity-card tier-cult">
+          <span>Ⅴ</span><strong>Cult Classic</strong>
+        </div>
+        <div class="rarity-card tier-legendary">
+          <span>Ⅵ</span><strong>Legendary Find</strong>
+        </div>
+        <div class="rarity-card tier-one">
+          <span>Ⅶ</span><strong>One of One</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured-section">
+      <p class="eyebrow">03 — A TASTE OF THE GAME</p>
+      <div class="featured-card">
+        <div>
+          <span class="featured-label">SAMPLE CHALLENGE · GAMING</span>
+          <h2>How many attempts did it take you to defeat Malenia?</h2>
+          <p>Some answers reveal more than you think.</p>
+        </div>
+        <span class="featured-icon">⚔️</span>
+      </div>
+    </section>
+
+    <section class="how-section">
+      <p class="eyebrow">04 — HOW IT WORKS</p>
+      <div class="how-grid">
+        <div><span>01</span><strong>Choose</strong><p>Pick the worlds you love.</p></div>
+        <div><span>02</span><strong>Answer</strong><p>Give your own answers.</p></div>
+        <div><span>03</span><strong>Discover</strong><p>Reveal your community rarity.</p></div>
+        <div><span>04</span><strong>Collect</strong><p>Earn points and chase rarer finds.</p></div>
+      </div>
     </section>
 
     <section class="panel" id="quiz" hidden>
@@ -47,9 +201,14 @@
       <div class="bar"><i id="bar"></i></div>
       <p class="eyebrow" id="cat"></p>
       <h1 id="prompt"></h1>
-      <p class="hint">How rare do you think this niche is?</p>
-      <div class="choices" id="choices"></div>
-      <p id="feedback" aria-live="polite"></p>
+      <p class="hint">Type your answer below.</p>
+      <input id="answerInput" placeholder="Your answer..." autocomplete="off">
+      <button id="submitAnswer">REVEAL MY RARITY →</button>
+      <div id="rewardReveal" aria-live="polite" hidden>
+        <p id="feedback"></p>
+        <h2 id="revealedTier"></h2>
+        <p id="earnedPoints"></p>
+      </div>
       <button id="next" hidden>Next question →</button>
     </section>
 
@@ -58,14 +217,18 @@
       <h1 id="finalScore">0 points</h1>
       <p id="summary"></p>
       <div id="breakdown"></div>
-      <button id="again">Play again</button>
+      <button id="again">PLAY AGAIN</button>
       <h2>Local leaderboard</h2>
       <ol id="leaderboard"></ol>
-      <p class="small">Scores are saved in this browser only. This version does not yet have online accounts or a global leaderboard.</p>
     </section>
 
-    <footer>Oddly Rare · A five-question rarity game</footer>
+    <footer>
+      <a href="#">✦ ODDLY RARE</a>
+      <p>Discover the unusual. Celebrate the obscure.</p>
+      <span>AN EXPERIMENT IN RARITY</span>
+    </footer>
   </main>
+
   <script src="game.js"></script>
 </body>
 </html>

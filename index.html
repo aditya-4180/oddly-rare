@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oddly Rare</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand">✦ ODDLY RARE</div>
+      <p>How rare is your world?</p>
+    </header>
+
+    <section class="panel" id="setup">
+      <h1>Ready for the rarity challenge?</h1>
+      <label>Your nickname
+        <input id="nickname" maxlength="18" placeholder="Player">
+      </label>
+      <label>Game mode
+        <select id="mode">
+          <option value="mixed">Mystery mix</option>
+          <option value="category">Choose a category</option>
+        </select>
+      </label>
+      <label id="categoryWrap" hidden>Category
+        <select id="category">
+          <option>All</option>
+          <option>Music</option>
+          <option>Games</option>
+          <option>Animals</option>
+          <option>Internet culture</option>
+          <option>Hobbies</option>
+          <option>Food & drink</option>
+        </select>
+      </label>
+      <button id="start">Start 5-question round</button>
+    </section>
+
+    <section class="panel" id="quiz" hidden>
+      <div class="topline">
+        <span id="progress">Question 1 of 5</span>
+        <span id="runningScore">0 points</span>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
+      <p class="eyebrow" id="cat"></p>
+      <h1 id="prompt"></h1>
+      <p class="hint">How rare do you think this niche is?</p>
+      <div class="choices" id="choices"></div>
+      <p id="feedback" aria-live="polite"></p>
+      <button id="next" hidden>Next question →</button>
+    </section>
+
+    <section class="panel" id="results" hidden>
+      <p class="eyebrow">ROUND COMPLETE</p>
+      <h1 id="finalScore">0 points</h1>
+      <p id="summary"></p>
+      <div id="breakdown"></div>
+      <button id="again">Play again</button>
+      <h2>Local leaderboard</h2>
+      <ol id="leaderboard"></ol>
+      <p class="small">Scores are saved in this browser only. This version does not yet have online accounts or a global leaderboard.</p>
+    </section>
+
+    <footer>Oddly Rare · A five-question rarity game</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
